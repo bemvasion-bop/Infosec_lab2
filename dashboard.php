@@ -40,7 +40,7 @@ while($row = mysqli_fetch_assoc($result)){
 <tr>
     <td><?php echo $row['id']; ?></td>
     <td><?php echo $row['student_id']; ?></td>
-    <td><?php echo $row['fullname']; ?></td>
+    <td><?php echo htmlspecialchars($row['fullname'], ENT_QUOTES, 'UTF-8'); ?></td>
     <td><?php echo $row['email']; ?></td>
     <td><?php echo $row['course']; ?></td>
     <td>

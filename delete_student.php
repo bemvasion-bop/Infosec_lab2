@@ -1,7 +1,12 @@
 <?php
 include("db.php");
 
-$id = $_GET['id'];
+session_start();
+if(!isset($_SESSION['user'])){
+    header("Location: login.php");
+    exit();
+}
+$id = intval($_GET['id']); // Type-casting to integer for added safety
 
 mysqli_query($conn, "DELETE FROM students WHERE id=$id");
 

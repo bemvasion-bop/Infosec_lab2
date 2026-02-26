@@ -7,15 +7,20 @@ if(isset($_POST['login'])){
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    $query = "SELECT * FROM users 
-              WHERE username='$username' 
-              AND password='$password'";
+   
+    $stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE username = ?");
+    mysqli_stmt_bind_param($stmt, "s", $username);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
 
-    $result = mysqli_query($conn, $query);
-
+   
     if(mysqli_num_rows($result) > 0){
-        $_SESSION['user'] = $username;
-        header("Location: dashboard.php");
+        
+        $row = mysqli_fetch_assoc($result);
+        if($password == $row['password']){ 
+            $_SESSION['user'] = $username;
+            header("Location: dashboard.php");
+        }
     } else {
         echo "Invalid Login";
     }
